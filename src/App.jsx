@@ -11,10 +11,8 @@ import FaqSection from "./components/FaqSection";
 import useInteractions from "./hooks/useInteractions";
 import useScrollAnimations from "./hooks/useScrollAnimations";
 
-// FormSubmit forwards contact form messages to this inbox. The first message
-// ever sent triggers an activation email there, which must be clicked once.
-const CONTACT_ENDPOINT =
-  "https://formsubmit.co/ajax/shristikumari1910@gmail.com";
+// Server endpoint that emails the message over Gmail SMTP (server/contact.js)
+const CONTACT_ENDPOINT = "/api/contact";
 
 const emptyForm = { name: "", company: "", email: "", phone: "", message: "" };
 
@@ -53,16 +51,10 @@ function App() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          ...formState,
-          _honey: honey,
-          _subject: `Portfolio message from ${formState.name}`,
-          _template: "table",
-        }),
+        body: JSON.stringify({ ...formState, _honey: honey }),
       });
       const result = await response.json();
-      // FormSubmit reports failures (e.g. not yet activated) in the body
-      if (!response.ok || String(result.success) !== "true") {
+      if (!response.ok || !result.success) {
         throw new Error(result.message || "Message was not sent");
       }
       setFormState(emptyForm);
