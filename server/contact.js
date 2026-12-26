@@ -28,6 +28,11 @@ export async function sendContactMessage(input, env) {
     return fail(400, "Enter a valid email address");
   }
 
+  const digits = data.phone.replace(/\D/g, "").length;
+  if (!/^\+?[\d\s()-]+$/.test(data.phone) || digits < 7 || digits > 15) {
+    return fail(400, "Enter a valid mobile number");
+  }
+
   const user = env.SMTP_USER;
   // Google shows app passwords in groups of four; the spaces are not part of it
   const pass = env.SMTP_PASS?.replace(/\s+/g, "");
@@ -56,7 +61,7 @@ export async function sendContactMessage(input, env) {
         `Name: ${data.name}`,
         `Email: ${data.email}`,
         `Company: ${data.company || "-"}`,
-        `Phone: ${data.phone || "-"}`,
+        `Mobile: ${data.phone}`,
         "",
         data.message,
       ].join("\n"),

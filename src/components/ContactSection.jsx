@@ -30,7 +30,11 @@ function ContactSection({ formState, setFormState, status, handleSubmit }) {
       {
         name: "phone",
         type: "tel",
-        placeholder: "Phone Number",
+        placeholder: "Mobile Number*",
+        required: true,
+        // digits with optional +, spaces, dashes or brackets
+        pattern: String.raw`\+?(?:[\s\-\(\)]*\d){7,15}[\s\-\(\)]*`,
+        title: "Enter a valid mobile number, for example +91 98765 43210",
       },
     ],
     [],
@@ -106,6 +110,8 @@ function ContactSection({ formState, setFormState, status, handleSubmit }) {
                       placeholder={field.placeholder}
                       aria-label={field.placeholder}
                       required={field.required}
+                      pattern={field.pattern}
+                      title={field.title}
                       value={formState[field.name]}
                       onChange={handleChange}
                     />
