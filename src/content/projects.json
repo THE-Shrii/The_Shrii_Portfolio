@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "logicgyan",
+    "title": "LogicGyan",
+    "url": "https://logicgyan.com/",
+    "tags": ["Education Platform", "React", "UI Development"],
+    "description": "Website for LogicGyan, an IT training institute in Bhilai. I contributed responsive course pages, reusable React components and enrollment and enquiry workflows connected to REST APIs.",
+    "opposite": true
+  },
+  {
+    "slug": "luxsara",
+    "title": "Luxsara",
+    "url": "https://luxsara.in/",
+    "tags": ["E-commerce", "React", "API Integration"],
+    "description": "Perfume e-commerce platform for Luxsara. I worked on product discovery, product pages and business dashboards built with React, Tailwind CSS and REST APIs.",
+    "opposite": false
+  },
+  {
+    "slug": "digital-cataloge",
+    "title": "Digital Cataloge",
+    "url": "https://digitalcataloge.in/",
+    "tags": ["SaaS Platform", "React", "Tailwind CSS"],
+    "description": "A multi-tenant digital catalogue platform that helps local businesses showcase products online and share them with customers on WhatsApp.",
+    "opposite": false
+  },
+  {
+    "slug": "priyadarshika",
+    "title": "Priyadarshika",
+    "url": "https://priyadarshika.com/",
+    "tags": ["Homestay Website", "PHP", "CodeIgniter 3"],
+    "description": "Website for a homestay between Gaya and Bodh Gaya, built on PHP CodeIgniter 3, with room pages, photo gallery, guest reviews, blogs, enquiry form and call and WhatsApp booking options.",
+    "opposite": true
+  }
+]

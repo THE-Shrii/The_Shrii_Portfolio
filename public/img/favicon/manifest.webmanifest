@@ -1,11 +1,13 @@
 {
-  "name": "CV/Resume Starter Template",
-  "short_name": "CV/Resume",
+  "name": "Shristi Kumari - Frontend Developer",
+  "short_name": "Shrii",
+  "description": "Portfolio of Shristi Kumari, Frontend and React.js Developer.",
+  "start_url": "/",
   "icons": [
     { "src": "/img/favicon/android-icon-192.png", "type": "image/png", "sizes": "192x192" },
     { "src": "/img/favicon/android-icon-512.png", "type": "image/png", "sizes": "512x512" }
   ],
-  "theme_color": "#efefef",
-  "background_color": "#efefef",
+  "theme_color": "#111111",
+  "background_color": "#111111",
   "display": "standalone"
 }

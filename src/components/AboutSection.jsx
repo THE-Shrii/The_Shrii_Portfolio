@@ -1,31 +1,31 @@
-import service01 from "../assets/images/1200x900_s01.webp";
-import service02 from "../assets/images/1200x900_s02.webp";
-import service03 from "../assets/images/1200x900_s03.webp";
-import service04 from "../assets/images/1200x900_s04.webp";
+import service01 from "../assets/images/service-frontend.webp";
+import service02 from "../assets/images/service-ui.webp";
+import service03 from "../assets/images/service-api.webp";
+import service04 from "../assets/images/service-responsive.webp";
 
 const services = [
   {
-    title: "Frontend\ndevelopment",
-    tags: ["UI/UX Design", "Design to Code"],
-    text: "I work with HTML/CSS, Framer and WordPress.",
+    title: "Frontend\nDevelopment",
+    tags: ["React.js", "Next.js", "JavaScript"],
+    text: "Fast, interactive websites and web apps with React.js and Next.js, built from reusable components that are easy to maintain.",
     image: service01,
   },
   {
-    title: "Digital art and graphic design",
-    tags: ["Illustrations", "AI Experiments"],
-    text: "I use Adobe Photoshop, Fresco and Blender to create illustrations and 3D renders for my clients and stocks.",
+    title: "UI\nImplementation",
+    tags: ["Figma to Code", "Pixel-Perfect UI"],
+    text: "Your Figma design turned into a clean, consistent and pixel-accurate interface that matches your brand.",
     image: service02,
   },
   {
-    title: "SEO/Digital marketing solutions",
-    tags: ["Social Media", "Analytics"],
-    text: "Social media content plans, media monitoring, email and text messaging and search engine optimization.",
+    title: "API\nIntegration",
+    tags: ["REST APIs", "Data Handling"],
+    text: "REST API integration for forms, dashboards, catalogues and checkout flows, with clear loading and error states.",
     image: service03,
   },
   {
-    title: "Brand\nidentity",
-    tags: ["Logo Design", "Style Guides"],
-    text: "I help my clients to develop a personality and brand voice, design the brand look and logo.",
+    title: "Responsive\nWeb Design",
+    tags: ["Mobile-First", "Performance"],
+    text: "Mobile-first websites that look right and stay quick on phones, tablets and desktops.",
     image: service04,
   },
 ];
@@ -52,27 +52,27 @@ function AboutSection() {
           <span>About Me</span>
         </p>
         <h2 className="h2__title animate-in-up">
-          Turning complex problems into simple design
+          A Frontend Developer Who Turns Ideas Into Fast Websites
         </h2>
       </div>
       <div className="content__block grid-block">
         <div className="achievements d-flex flex-column flex-md-row align-items-md-stretch">
           <div className="achievements__item d-flex flex-column grid-item animate-card-3">
             <div className="achievements__card">
-              <p className="achievements__number">40+</p>
-              <p className="achievements__descr">Happy clients</p>
-            </div>
-          </div>
-          <div className="achievements__item d-flex flex-column grid-item animate-card-3">
-            <div className="achievements__card">
               <p className="achievements__number">2+</p>
-              <p className="achievements__descr">Years of experience</p>
+              <p className="achievements__descr">Years of combined experience</p>
             </div>
           </div>
           <div className="achievements__item d-flex flex-column grid-item animate-card-3">
             <div className="achievements__card">
-              <p className="achievements__number">50+</p>
-              <p className="achievements__descr">Projects done</p>
+              <p className="achievements__number">4+</p>
+              <p className="achievements__descr">Featured projects</p>
+            </div>
+          </div>
+          <div className="achievements__item d-flex flex-column grid-item animate-card-3">
+            <div className="achievements__card">
+              <p className="achievements__number">2026</p>
+              <p className="achievements__descr">B.Tech CSE Graduate</p>
             </div>
           </div>
         </div>
@@ -82,29 +82,22 @@ function AboutSection() {
           <div className="row g-0 justify-content-between">
             <div className="col-12 col-xl-8 grid-item about-descr">
               <p className="about-descr__text animate-in-up">
-                I wonder if I've been changed in the night? Let me think. Was I
-                the same when I got up this morning? I almost think I can
-                remember feeling a little different. But if I'm not the same,
-                the{" "}
-                <a href="#0" className="text-link">
-                  next question
-                </a>{" "}
-                is 'Who in the world am I?' Ah, that's the great puzzle!
+                I'm Shristi Kumari, a Frontend and React.js Developer from Bokaro, India. I help businesses turn ideas and designs into websites that load fast, look sharp and are easy to use.
               </p>
               <p className="about-descr__text animate-in-up">
-                Be what you would seem to be - or, if you'd like it put more
-                simply - never imagine yourself not to be otherwise than what it
-                might appear to others that what you were or{" "}
-                <a href="#0" className="text-link">
-                  might have been
-                </a>{" "}
-                was not otherwise than what you had been would have appeared to
-                them to be otherwise.
+                At LogixHunt, I build responsive websites and web applications with React.js, Next.js, JavaScript, TypeScript and Tailwind CSS, from landing pages to dashboards and e-commerce interfaces.
+              </p>
+              <p className="about-descr__text animate-in-up">
+                I connect those interfaces to real data through REST APIs, add purposeful animation with GSAP and Framer Motion, and keep performance and SEO in mind from the start.
+              </p>
+              <p className="about-descr__text animate-in-up">
+                My goal is simple: a website that your visitors enjoy using and that works for your business on every device.
               </p>
               <div className="btn-group about-descr__btnholder animate-in-up">
                 <a
                   className="btn mobile-vertical btn-default btn-hover btn-hover-accent"
-                  href="#0"
+                  href="/Shristi_Kumari_Resume.pdf"
+                  download
                 >
                   <span className="btn-caption">Download CV</span>
                   <i className="ph-bold ph-download-simple"></i>
@@ -114,14 +107,14 @@ function AboutSection() {
             <div className="col-12 col-xl-4 grid-item about-info">
               <div className="about-info__item animate-in-up">
                 <h6>
-                  <small className="top">Name</small>Alex Walker
+                  <small className="top">Name</small>Shristi Kumari
                 </h6>
               </div>
               <div className="about-info__item animate-in-up">
                 <h6>
                   <small className="top">Phone</small>
-                  <a className="text-link-bold" href="tel:+12127089400">
-                    +1 212-708-9400
+                  <a className="text-link-bold" href="tel:+918540965484">
+                    +91 8540965484
                   </a>
                 </h6>
               </div>
@@ -130,9 +123,9 @@ function AboutSection() {
                   <small className="top">Email</small>
                   <a
                     className="text-link-bold"
-                    href="mailto:example@example.com?subject=Message%20from%20your%20site"
+                    href="mailto:shristikumari1910@gmail.com"
                   >
-                    hello@yourdomain.com
+                    shristikumari1910@gmail.com
                   </a>
                 </h6>
               </div>
@@ -141,17 +134,49 @@ function AboutSection() {
                   <small className="top">Location</small>
                   <a
                     className="text-link-bold"
-                    href="https://maps.app.goo.gl/xMJXTEUeHkv6kYRQ6"
+                    href="https://www.google.com/maps/search/?api=1&query=Bokaro%2C+Jharkhand"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Odesa, Ukraine
+                    Bokaro, Jharkhand, India
                   </a>
+                </h6>
+              </div>
+              <div className="about-info__item animate-in-up">
+                <h6>
+                  <small className="top">Degree</small>B.Tech in Computer Science
+                </h6>
+              </div>
+              <div className="about-info__item animate-in-up">
+                <h6>
+                  <small className="top">Specialization</small>Frontend Development
                 </h6>
               </div>
             </div>
           </div>
         </div>
+      </div>
+      <div className="content__block section-grid-title">
+        <p className="h2__subtitle animate-in-up">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            x="0px"
+            y="0px"
+            width="13px"
+            height="13px"
+            viewBox="0 0 13 13"
+            fill="currentColor"
+          >
+            <path
+              fill="currentColor"
+              d="M5.6,12.6c-0.5-0.8-0.7-2.4-1.7-3.5c-1-1-2.7-1.2-3.5-1.7C-0.1,7-0.1,6,0.4,5.6c0.8-0.5,2.3-0.6,3.5-1.8C5,2.8,5.1,1.2,5.6,0.4C6-0.1,7-0.1,7.4,0.4c0.5,0.8,0.7,2.4,1.8,3.5c1.2,1.2,2.6,1.2,3.5,1.7c0.6,0.4,0.6,1.4,0,1.7C11.8,7.9,10.2,8,9.1,9.1c-1,1-1.2,2.7-1.7,3.5C7,13.1,6,13.1,5.6,12.6z"
+            />
+          </svg>
+          <span>What I Do</span>
+        </p>
+        <h2 className="h2__title animate-in-up">
+          Frontend Development Services for Every Screen
+        </h2>
       </div>
       <div className="content__block grid-block">
         <div className="container-fluid p-0">
@@ -185,7 +210,7 @@ function AboutSection() {
                     </p>
                   </div>
                   <div className="cards__image d-flex animate-in-up">
-                    <img src={service.image} alt="Service/Feature Image" />
+                    <img src={service.image} alt={`${service.title.replace("\n", " ")} illustration`} />
                   </div>
                 </div>
               </div>

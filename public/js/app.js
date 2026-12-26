@@ -53,23 +53,6 @@ $(function() {
       document.getElementById("loader").classList.add("loaded");
     }, 300);
 
-    gsap.set(".animate-headline", {y: 50, opacity: 0});
-    ScrollTrigger.batch(".animate-headline", {
-      interval: 0.1,
-      batchMax: 4,
-      duration: 6,
-      onEnter: batch => gsap.to(batch, {
-        opacity: 1, 
-        y: 0,
-        ease: 'sine',
-        stagger: {each: 0.15, grid: [1, 4]}, 
-        overwrite: true
-      }),
-      onLeave: batch => gsap.set(batch, {opacity: 1, y: 0, overwrite: true}),
-      onEnterBack: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, overwrite: true}),
-      onLeaveBack: batch => gsap.set(batch, {opacity: 0, y: 50, overwrite: true})
-    });
-
   });
   // --------------------------------------------- //
   // Loader & Loading Animation End
@@ -120,23 +103,6 @@ $(function() {
   // --------------------------------------------- //
   // Scroll Animations Start
   // --------------------------------------------- //
-  // Animation In Up
-  const animateInUp = document.querySelectorAll(".animate-in-up");
-  animateInUp.forEach((element) => {
-    gsap.fromTo(element, {
-      opacity: 0,
-      y: 50,
-      ease: 'sine',
-    }, {
-      y: 0,
-      opacity: 1,
-      scrollTrigger: {
-        trigger: element,
-        toggleActions: 'play none none reverse',
-      }
-    });
-  });
-
   // Animation Rotation
   const animateRotation = document.querySelectorAll(".animate-rotation");
   animateRotation.forEach((section) => {
@@ -153,65 +119,6 @@ $(function() {
       }
     });
   });
-
-  // Animation Cards Stack
-  // Grid 2x
-  gsap.set(".animate-card-2", {y: 100, opacity: 0});
-  ScrollTrigger.batch(".animate-card-2", {
-    interval: 0.1,
-    batchMax: 2,
-    duration: 6,
-    onEnter: batch => gsap.to(batch, {
-      opacity: 1, 
-      y: 0,
-      ease: 'sine',
-      stagger: {each: 0.15, grid: [1, 2]}, 
-      overwrite: true
-    }),
-    onLeave: batch => gsap.set(batch, {opacity: 1, y: 0, overwrite: true}),
-    onEnterBack: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, overwrite: true}),
-    onLeaveBack: batch => gsap.set(batch, {opacity: 0, y: 100, overwrite: true})
-  });
-
-  // Grid 3x
-  gsap.set(".animate-card-3", {y: 50, opacity: 0});
-  ScrollTrigger.batch(".animate-card-3", {
-    interval: 0.1,
-    batchMax: 3,
-    duration: 3,
-    onEnter: batch => gsap.to(batch, {
-      opacity: 1, 
-      y: 0,
-      ease: 'sine',
-      stagger: {each: 0.15, grid: [1, 3]}, 
-      overwrite: true
-    }),
-    onLeave: batch => gsap.set(batch, {opacity: 1, y: 0, overwrite: true}),
-    onEnterBack: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, overwrite: true}),
-    onLeaveBack: batch => gsap.set(batch, {opacity: 0, y: 50, overwrite: true})
-  });
-
-  // Grid 5x
-  gsap.set(".animate-card-5", {y: 50, opacity: 0});
-  ScrollTrigger.batch(".animate-card-5", {
-    interval: 0.1,
-    batchMax: 5,
-    delay: 1000,
-    onEnter: batch => gsap.to(batch, {
-      opacity: 1, 
-      y: 0,
-      ease: 'sine',
-      stagger: {each: 0.15, grid: [1, 5]}, 
-      overwrite: true
-    }),
-    onLeave: batch => gsap.set(batch, {opacity: 1, y: 0, overwrite: true}),
-    onEnterBack: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, overwrite: true}),
-    onLeaveBack: batch => gsap.set(batch, {opacity: 0, y: 50, overwrite: true})
-  });
-
-  ScrollTrigger.addEventListener("refreshInit", () => gsap.set(".animate-card-2", {y: 0, opacity: 1}));
-  ScrollTrigger.addEventListener("refreshInit", () => gsap.set(".animate-card-3", {y: 0, opacity: 1}));
-  ScrollTrigger.addEventListener("refreshInit", () => gsap.set(".animate-card-5", {y: 0, opacity: 1}));
   // --------------------------------------------- //
   // Scroll Animations End
   // --------------------------------------------- //
@@ -303,31 +210,6 @@ $(function() {
   // --------------------------------------------- //
 
   // --------------------------------------------- //
-  // Contact Form Start
-  // --------------------------------------------- //
-  $("#contact-form").submit(function() { //Change
-		var th = $(this);
-		$.ajax({
-			type: "POST",
-			url: "mail.php", //Change
-			data: th.serialize()
-		}).done(function() {
-      $('.contact').find('.form').addClass('is-hidden');
-      $('.contact').find('.form__reply').addClass('is-visible');
-			setTimeout(function() {
-				// Done Functions
-        $('.contact').find('.form__reply').removeClass('is-visible');
-        $('.contact').find('.form').delay(300).removeClass('is-hidden');
-				th.trigger("reset");
-			}, 5000);
-		});
-		return false;
-	});
-  // --------------------------------------------- //
-  // Contact Form End
-  // --------------------------------------------- //
-
-  // --------------------------------------------- //
   // Modernizr SVG Fallback Start
   // --------------------------------------------- //
   if(!Modernizr.svg) {
@@ -392,45 +274,3 @@ $(function() {
   // --------------------------------------------- //
 
 });
-
-// --------------------------------------------- //
-// Color Switch Start
-// --------------------------------------------- //
-const themeBtn = document.querySelector('.color-switcher');
-
-function getCurrentTheme(){
-  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  localStorage.getItem('template.theme') ? theme = localStorage.getItem('template.theme') : null;
-  return theme;
-}
-
-function loadTheme(theme){
-  const root = document.querySelector(':root');
-  if(theme === "light"){
-    themeBtn.innerHTML = `<em></em><i class="ph-bold ph-moon-stars"></i>`;
-  } else {
-    themeBtn.innerHTML = `<em></em><i class="ph-bold ph-sun"></i>`;
-  }
-  root.setAttribute('color-scheme', `${theme}`);
-};
-
-themeBtn.addEventListener('click', () => {
-  let theme = getCurrentTheme();
-  if(theme === 'dark'){
-    theme = 'light';
-  } else {
-    theme = 'dark';
-  }
-  localStorage.setItem('template.theme', `${theme}`);
-  loadTheme(theme);
-});
-
-window.addEventListener('DOMContentLoaded', () => {
-  loadTheme(getCurrentTheme());
-});
-// --------------------------------------------- //
-// Color Switch End
-// --------------------------------------------- //
-
-
-

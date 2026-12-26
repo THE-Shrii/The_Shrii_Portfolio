@@ -1,14 +1,14 @@
-import avatarImage from "../assets/images/shrii.png";
+import avatarImage from "../assets/images/shrii.webp";
 
 const socialLinks = [
-  { href: "www.linkedin.com/in/shristi-kumari01", icon: "ph-linkedin-logo" },
+  { href: "https://www.linkedin.com/in/shristi-kumari01", icon: "ph-linkedin-logo" },
   { href: "https://github.com/THE-Shrii", icon: "ph-github-logo" },
   { href: "https://www.instagram.com/the_.shrii/", icon: "ph-instagram-logo" },
   {
     href: "https://youtube.com/@shristikumari5256?si=VY0HlHY_vuJ3e1RX",
     icon: "ph-youtube-logo",
   },
-  { href: "https://pin.it/25oQgBkpG/", icon: "ph-pinterest-logo" },
+  { href: "mailto:shristikumari1910@gmail.com", icon: "ph-envelope" },
 ];
 
 function Sidebar() {
@@ -80,7 +80,7 @@ function Sidebar() {
           <div className="avatar__image">
             <img
               src={avatarImage}
-              alt="Braxton - Personal Portfolio & Resume HTML Template Avatar"
+              alt="Shristi Kumari, frontend and React.js developer"
             />
           </div>
         </div>
@@ -102,10 +102,11 @@ function Sidebar() {
               {socialLinks.map((link) => (
                 <li className="socials-square__item" key={link.icon}>
                   <a
-                    className="socials-square__link btn"
+                    className="socials-square__link btn" style={{ width: "4.6rem" }}
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={link.icon.replace(/^ph-|-logo$/g, "")}
                   >
                     <i className={`ph-bold ${link.icon}`}></i>
                   </a>
@@ -117,9 +118,7 @@ function Sidebar() {
             <a
               className="btn btn-default btn-fullwidth btn-hover btn-hover-accent"
               href="#contact"
-              target="_blank"
-              rel="noreferrer"
-            > 
+            >
               <span className="btn-caption">Let's Work Together!</span>
             </a>
           </div>

@@ -1,14 +1,17 @@
 import { useMemo } from "react";
 
 const socialCards = [
-  { icon: "ph-dribbble-logo", href: "https://dribbble.com/" },
-  { icon: "ph-behance-logo", href: "https://www.behance.net/" },
-  { icon: "ph-instagram-logo", href: "https://www.instagram.com/" },
-  { icon: "ph-twitch-logo", href: "https://www.twitch.tv/" },
-  { icon: "ph-pinterest-logo", href: "https://www.pinterest.com/" },
+  { href: "https://www.linkedin.com/in/shristi-kumari01", icon: "ph-linkedin-logo" },
+  { href: "https://github.com/THE-Shrii", icon: "ph-github-logo" },
+  { href: "https://www.instagram.com/the_.shrii/", icon: "ph-instagram-logo" },
+  {  href: "https://youtube.com/@shristikumari5256?si=VY0HlHY_vuJ3e1RX",icon: "ph-youtube-logo",},
+  { href: "mailto:shristikumari1910@gmail.com", icon: "ph-envelope" },
 ];
 
-function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
+function ContactSection({ formState, setFormState, status, handleSubmit }) {
+  const submitted = status === "sent";
+  const sending = status === "sending";
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormState((current) => ({ ...current, [name]: value }));
@@ -17,18 +20,17 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
   const fieldConfig = useMemo(
     () => [
       { name: "name", type: "text", placeholder: "Your Name*", required: true },
-      { name: "company", type: "text", placeholder: "Company Name" },
+      { name: "company", type: "text", placeholder: "Company / Organization" },
       {
         name: "email",
         type: "email",
-        placeholder: "Email Adress*",
+        placeholder: "Your Email*",
         required: true,
       },
       {
         name: "phone",
         type: "tel",
-        placeholder: "Phone Number*",
-        required: true,
+        placeholder: "Phone Number",
       },
     ],
     [],
@@ -52,11 +54,19 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
               d="M5.6,12.6c-0.5-0.8-0.7-2.4-1.7-3.5c-1-1-2.7-1.2-3.5-1.7C-0.1,7-0.1,6,0.4,5.6c0.8-0.5,2.3-0.6,3.5-1.8C5,2.8,5.1,1.2,5.6,0.4C6-0.1,7-0.1,7.4,0.4c0.5,0.8,0.7,2.4,1.8,3.5c1.2,1.2,2.6,1.2,3.5,1.7c0.6,0.4,0.6,1.4,0,1.7C11.8,7.9,10.2,8,9.1,9.1c-1,1-1.2,2.7-1.7,3.5C7,13.1,6,13.1,5.6,12.6z"
             />
           </svg>
-          <span>Contact</span>
+          <span>Get In Touch</span>
         </p>
         <h2 className="h2__title animate-in-up">
-          Let's make something awesome together!
+          Hire a Frontend Developer for Your Next Project
         </h2>
+        <p className="h2__text animate-in-up">
+          Need a fast, responsive website or a React developer for your team?
+          Tell me what you are building.
+        </p>
+        <p className="h2__text animate-in-up">
+          I'm open to frontend developer roles, collaborations and new project
+          ideas.
+        </p>
       </div>
       <div className="content__block grid-block block-grid-large">
         <div className="form-container">
@@ -64,9 +74,9 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
             className={`form__reply centered text-center${submitted ? " is-visible" : ""}`}
           >
             <i className="ph-bold ph-smiley reply__icon"></i>
-            <p className="reply__title">Done!</p>
+            <p className="reply__title">Message Sent Successfully!</p>
             <span className="reply__text">
-              Thanks for your message. I'll get back as soon as possible.
+              Thank you for reaching out. I'll get back to you as soon as possible.
             </span>
           </div>
           <form
@@ -74,16 +84,14 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
             id="contact-form"
             onSubmit={handleSubmit}
           >
-            <input type="hidden" name="project_name" value="Starter Template" />
+            {/* spam trap: people never see it, bots tend to fill it */}
             <input
-              type="hidden"
-              name="admin_email"
-              value="support@mixdesign.dev"
-            />
-            <input
-              type="hidden"
-              name="form_subject"
-              value="Contact Form Message"
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: "none" }}
             />
             <div className="container-fluid p-0">
               <div className="row gx-0">
@@ -96,6 +104,7 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
                       type={field.type}
                       name={field.name}
                       placeholder={field.placeholder}
+                      aria-label={field.placeholder}
                       required={field.required}
                       value={formState[field.name]}
                       onChange={handleChange}
@@ -105,7 +114,8 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
                 <div className="col-12 form__item animate-in-up">
                   <textarea
                     name="message"
-                    placeholder="A Few Words*"
+                    placeholder="Tell Me About Your Project*"
+                    aria-label="Tell Me About Your Project"
                     required
                     value={formState.message}
                     onChange={handleChange}
@@ -115,10 +125,28 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
                   <button
                     className="btn btn-default btn-hover btn-hover-accent"
                     type="submit"
+                    disabled={sending}
                   >
-                    <span className="btn-caption">Send Message</span>
+                    <span className="btn-caption">
+                      {sending ? "Sending..." : "Send Message"}
+                    </span>
                     <i className="ph-bold ph-paper-plane-tilt"></i>
                   </button>
+                  <p className="mt-3" role="alert">
+                    {status === "error" ? (
+                      <>
+                        Sorry, your message could not be sent. Please email me
+                        at{" "}
+                        <a
+                          className="text-link-bold"
+                          href="mailto:shristikumari1910@gmail.com"
+                        >
+                          shristikumari1910@gmail.com
+                        </a>
+                        .
+                      </>
+                    ) : null}
+                  </p>
                 </div>
               </div>
             </div>
@@ -139,6 +167,7 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
+                  aria-label={social.icon.replace(/^ph-|-logo$/g, "")}
                 ></a>
               </div>
             </div>
@@ -148,15 +177,12 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
       <div className="content__block">
         <div className="teaser">
           <p className="teaser__text animate-in-up">
-            Want to know more about me, tell me about your project or just to
-            say hello?{" "}
             <a
               className="text-link-bold"
-              href="mailto:example@example.com?subject=Message%20from%20your%20site"
+              href="mailto:shristikumari1910@gmail.com?subject=Message%20from%20your%20site"
             >
-              Drop me a line
-            </a>{" "}
-            and I'll get back as soon as possible.
+              Let's build your website together.
+            </a>
           </p>
         </div>
       </div>
@@ -168,19 +194,19 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
               <p className="contact-lines__text animate-in-up">
                 <a
                   className="text-link-bold"
-                  href="https://maps.app.goo.gl/xMJXTEUeHkv6kYRQ6"
+                  href="https://www.google.com/maps/search/?api=1&query=Bokaro%2C+Jharkhand"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Odesa, Ukraine
+                  Bokaro, Jharkhand, India
                 </a>
               </p>
             </div>
             <div className="col-12 col-md-4 contact-lines__data">
               <p className="contact-lines__title animate-in-up">Phone</p>
               <p className="contact-lines__text animate-in-up">
-                <a className="text-link-bold" href="tel:+12127089400">
-                  +1 212-708-9400
+                <a className="text-link-bold" href="tel:+918540965484">
+                  +91 8540965484
                 </a>
               </p>
             </div>
@@ -189,9 +215,9 @@ function ContactSection({ formState, setFormState, submitted, handleSubmit }) {
               <p className="contact-lines__text animate-in-up">
                 <a
                   className="text-link-bold"
-                  href="mailto:example@example.com?subject=Message%20from%20your%20site"
+                  href="mailto:shristikumari1910@gmail.com"
                 >
-                  hello@alexwalker.com
+                  shristikumari1910@gmail.com
                 </a>
               </p>
             </div>

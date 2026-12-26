@@ -1,0 +1,210 @@
+/* Overrides on top of the template CSS in /public/css */
+
+/* ---------- Navigation readability ---------- */
+html .header {
+  background-color: color-mix(in srgb, var(--base) 90%, transparent);
+  border: 1px solid var(--stroke-elements);
+  box-shadow: 0 0.8rem 3rem rgba(0, 0, 0, 0.18);
+}
+/* Desktop: the bar hugs its contents instead of spanning the whole column */
+@media (min-width: 992px) {
+  html .header { width: auto; right: 3rem; padding: 0 0.8rem; gap: 1rem; align-items: center; height: auto; padding: 0.8rem; border-radius: 2.6rem; }
+}
+@media (min-width: 1200px) { html .header { right: 1rem; } }
+@media (min-width: 1400px) { html .header { right: 8rem; } }
+@media (min-width: 1600px) { html .header { right: 10rem; } }
+/* Even breathing room between the buttons and the edge of the bar */
+html .header { height: auto; padding: 0.6rem; border-radius: 2.4rem; }
+html .menu__link:not(.active) { color: var(--t-medium); }
+html .menu__link:not(.active):hover { color: var(--t-bright); }
+
+/* ---------- Contrast ---------- */
+html[color-scheme="dark"] .gradient-background { opacity: 0.4; }
+html[color-scheme="light"] .gradient-background { opacity: 0.7; }
+html .contact-form input::placeholder,
+html .contact-form textarea::placeholder { color: var(--t-medium); opacity: 1; }
+html .contact-form input:focus,
+html .contact-form textarea:focus { border-color: var(--accent); }
+
+/* ---------- Keyboard focus ---------- */
+html a:focus-visible,
+html button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+html section:focus { outline: none; }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  right: 1.6rem;
+  bottom: 8rem;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  color: var(--base);
+  background: var(--t-bright);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.5rem);
+  transition: 0.3s ease;
+}
+.to-top:hover { color: var(--base); }
+.is-scrolled .to-top { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 992px) { .to-top { right: 3rem; bottom: 3rem; } }
+
+/* ---------- Cards: lift and cursor spotlight ---------- */
+html .cards__card,
+html .tools-cards__card,
+html .achievements__card,
+html .socials-cards__card {
+  position: relative;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.cards__card::after,
+.tools-cards__card::after,
+.achievements__card::after,
+.socials-cards__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+@media (hover: hover) {
+  html .cards__card:hover,
+  html .tools-cards__card:hover,
+  html .achievements__card:hover,
+  html .socials-cards__card:hover {
+    transform: translateY(-0.8rem);
+    border-color: var(--accent);
+    box-shadow: 0 1.6rem 3rem rgba(0, 0, 0, 0.2);
+  }
+  .cards__card:hover::after,
+  .tools-cards__card:hover::after,
+  .achievements__card:hover::after,
+  .socials-cards__card:hover::after { opacity: 1; }
+}
+
+/* The template clips each card's wrapper, which would cut off the lift */
+html .cards__item { overflow: visible; }
+
+/* ---------- Service illustrations: show the whole picture ---------- */
+html .cards__image { align-items: flex-end; justify-content: center; padding: 0 1.6rem 2rem; }
+html .cards__image img { width: 100%; height: auto; object-fit: contain; transition: transform 0.5s ease; }
+@media (hover: hover) { html .cards__card:hover .cards__image img { transform: scale(1.05); } }
+
+/* ---------- Project cards ---------- */
+html .gallery__link { cursor: pointer; overflow: hidden; }
+/* No hover motion: hold the template's picture and link still */
+html .gallery__link,
+html .gallery__link:hover,
+html.no-touch .gallery__link:hover { transform: none; transition: none; }
+html .gallery__link .picture,
+html .gallery__link:hover .picture { width: 100%; height: 100%; transition: none; }
+.gallery__open {
+  position: absolute;
+  top: 2.5rem;
+  right: 3rem;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  color: #111;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* ---------- Project details dialog ---------- */
+.project-dialog {
+  width: min(56rem, calc(100% - 3rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  overflow: auto;
+  color: var(--t-medium);
+  background: var(--base);
+  border: 1px solid var(--stroke-elements);
+  border-radius: 2.4rem;
+}
+.project-dialog[open] { animation: dialog-in 0.35s ease; }
+.project-dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); }
+.project-dialog img { display: block; width: 100%; max-height: 45dvh; object-fit: contain; background: var(--base-tint); }
+.project-dialog__body { padding: 2.4rem; }
+.project-dialog__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  border-radius: 50%;
+  color: #111;
+  background: #fff;
+}
+@keyframes dialog-in { from { opacity: 0; transform: translateY(3rem) scale(0.96); } }
+
+/* ---------- Timeline, tags, footer ---------- */
+html .resume-lines__item {
+  padding: 2.8rem 2.4rem;
+  row-gap: 1.6rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+html .resume-lines__item:hover {
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+html .resume-lines__head .resume-lines__date { margin-bottom: 1.2rem; color: var(--t-medium); }
+html .resume-lines__head > * { padding-right: 2rem; }
+html .resume-lines__descr { margin: 0; }
+html ul.resume-lines__descr li + li { margin-top: 0.6rem; }
+.reveal .rounded-tag { transition: translate 0.25s ease, border-color 0.25s ease; }
+.reveal .rounded-tag:hover { border-color: var(--accent); translate: 0 -3px; }
+
+/* ---------- Skill logos ---------- */
+html svg.tech-logo, html i.tech-logo { width: 6rem; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+html svg.tech-logo { padding: 0.6rem; box-sizing: border-box; }
+html .skill-tag { display: inline-flex; align-items: center; gap: 0.8rem; }
+.skill-tag__icon { width: 1.6rem; height: 1.6rem; flex: none; }
+i.skill-tag__icon { font-size: 1.6rem; line-height: 1; }
+
+/* Room for the bottom navigation bar on small screens */
+@media (max-width: 991px) { html footer.content__block { padding-bottom: 10rem !important; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Short phone screens: keep the popup button in view */
+@media (max-width: 575px) { .project-dialog img { max-height: 38dvh; } }
+
+/* Browser autofill paints its own box behind fields; keep the form's look */
+html .contact-form input:-webkit-autofill,
+html .contact-form input:-webkit-autofill:hover,
+html .contact-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--t-bright);
+  caret-color: var(--t-bright);
+  -webkit-box-shadow: 0 0 0 100rem var(--base) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* ---------- FAQ ---------- */
+.faq__item { border-bottom: 1px solid var(--stroke-elements); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.2rem 0; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; font-size: 2.8rem; line-height: 1; color: var(--accent); }
+.faq__item[open] summary::after { content: "\2212"; }
+html .faq__item h3 { margin: 0; font-size: 1.8rem; line-height: 1.4; }
+.faq__item p { margin: 0; padding-bottom: 2.2rem; }
